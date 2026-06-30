@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Projects - Geostart Constructions</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+}
+
+nav{
+background:#081c38;
+text-align:center;
+padding:18px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-weight:bold;
+}
+
+.banner{
+background:
+linear-gradient(rgba(0,0,0,0.75),
+rgba(0,0,0,0.75)),
+url('images/background.jpg');
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+
+.buttons{
+text-align:center;
+margin:40px;
+}
+
+.buttons button{
+background:#081c38;
+color:white;
+border:none;
+padding:15px 30px;
+margin:10px;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.buttons button:hover{
+background:#b30000;
+}
+
+.gallery{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding-bottom:40px;
+}
+
+.card{
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card img:hover{
+transform:scale(1.03);
+}
+
+.message{
+text-align:center;
+padding:80px;
+font-size:24px;
+}
+
+#popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+#popup img{
+max-width:90%;
+max-height:90%;
+}
+
+footer{
+background:#081c38;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+@media(max-width:768px){
+
+nav a{
+display:block;
+margin:10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="overview.html">ABOUT</a>
+<a href="vision.html">VISION</a>
+<a href="services.html">SERVICES</a>
+<a href="management.html">MANAGEMENT</a>
+<a href="projects.html">PROJECTS</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+
+<section class="banner">
+<h1>OUR PROJECTS</h1>
+<p>Completed, Ongoing and Proposed Projects</p>
+</section>
+
+<div class="buttons">
+<button onclick="showCompleted()">Completed Projects</button>
+<button onclick="showOngoing()">Ongoing Projects</button>
+<button onclick="showProposed()">Proposed Projects</button>
+</div>
+
+<div id="completed" class="gallery" style="display:none;">
+
+<div class="card">
+<img src="images/proj41.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj42.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj43.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj44.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj45.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj46.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj47.jpeg" onclick="openImage(this.src)">
+</div>
+
+</div>
+
+<div id="ongoing" class="gallery" style="display:none;">
+
+<div class="card">
+<img src="images/proj48.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj49.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj50.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/pro52.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj54.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="card">
+<img src="images/proj55.jpg" onclick="openImage(this.src)">
+</div>
+
+</div>
+
+<div id="proposed" class="message" style="display:none;">
+Proposed projects will be added soon.
+</div>
+
+<div id="popup" onclick="closeImage()">
+<img id="popupimg">
+</div>
+
+<footer>
+<h2>GEOSTART CONSTRUCTIONS LIMITED</h2>
+<p>Building Tomorrow, Today</p>
+</footer>
+
+<script>
+
+function showCompleted(){
+document.getElementById("completed").style.display="grid";
+document.getElementById("ongoing").style.display="none";
+document.getElementById("proposed").style.display="none";
+}
+
+function showOngoing(){
+document.getElementById("completed").style.display="none";
+document.getElementById("ongoing").style.display="grid";
+document.getElementById("proposed").style.display="none";
+}
+
+function showProposed(){
+document.getElementById("completed").style.display="none";
+document.getElementById("ongoing").style.display="none";
+document.getElementById("proposed").style.display="block";
+}
+
+function openImage(src){
+document.getElementById("popup").style.display="flex";
+document.getElementById("popupimg").src=src;
+}
+
+function closeImage(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
+
